@@ -11,7 +11,7 @@ import { Component } from "@angular/core";
             reconcile operating system preferences with application preferences.
         </p>
         <p>
-            There are OS preferences that can queried in CSS and JS to show different user experiences; these include
+            There are OS preferences that can be queried in CSS and JS to show different user experiences; these include
             <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank">reduced motion</a>,
             <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast" target="_blank">contrast</a>,
             <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme" target="_blank">dark mode</a>.
