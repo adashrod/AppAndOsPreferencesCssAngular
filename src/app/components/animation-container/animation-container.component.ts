@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, input } from "@angular/core";
 
 export type LabelType = "box" | "text";
 
@@ -9,7 +9,7 @@ export type LabelType = "box" | "text";
     template: `
         <div class='animation-container'>
             <div>
-                @switch (label) {
+                @switch (label()) {
                     @case ("box") {
                         <span>An animated box</span> {{suffixText}}
                     }
@@ -31,6 +31,6 @@ export type LabelType = "box" | "text";
     `
 })
 export class AnimationContainerComponent {
-    @Input({ required: false }) public label: LabelType | null = null;
+    public readonly label = input<LabelType | null>(null);
     public readonly suffixText = "or blank if the browser doesn't support the feature(s):";
 }

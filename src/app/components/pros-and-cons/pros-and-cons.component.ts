@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, input } from "@angular/core";
 
 @Component({
     selector: "app-pros-and-cons",
@@ -8,6 +8,6 @@ import { Component, Input } from "@angular/core";
     styleUrl: "./pros-and-cons.component.css"
 })
 export class ProsAndConsComponent {
-    @Input({ required: true }) public pros!: string[];
-    @Input({ required: true }) public cons!: string[];
+    public readonly pros = input.required<string[]>();
+    public readonly cons = input.required<string[]>();
 }

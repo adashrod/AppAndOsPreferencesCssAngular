@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, computed, input } from "@angular/core";
 
 import { supportsContainerStyleQueriesWithCustomProperties, supportsCssIf } from "app/util/css";
 
@@ -18,9 +18,9 @@ interface FeatureConfig {
     standalone: true,
     imports: [],
     template: `
-        @if (show) {
+        @if (show()) {
             <div class="notice">
-                Your browser does not support <a [href]="featureConfig.featureDocUrl" target="_blank">{{ featureConfig.featureName }}</a>.
+                Your browser does not support <a [href]="featureConfig().featureDocUrl" target="_blank">{{ featureConfig().featureName }}</a>.
             </div>
         }
     `,
@@ -36,10 +36,10 @@ interface FeatureConfig {
     `
 })
 export class BrowserSupportNoticeComponent {
-    @Input({ required: true }) public feature!: Feature;
+    public readonly feature = input.required<Feature>();
 
-    public get featureConfig(): FeatureConfig {
-        switch (this.feature) {
+    public readonly featureConfig = computed((): FeatureConfig => {
+        switch (this.feature()) {
             case Feature.CSS_IF:
                 return {
                     featureDocUrl: "https://developer.mozilla.org/en-US/docs/Web/CSS/if#browser_compatibility",
@@ -53,9 +53,7 @@ export class BrowserSupportNoticeComponent {
                     test: supportsContainerStyleQueriesWithCustomProperties,
                 };
         }
-    }
+    });
 
-    public get show(): boolean {
-        return !this.featureConfig.test();
-    }
+    public readonly show = computed((): boolean => !this.featureConfig().test());
 }

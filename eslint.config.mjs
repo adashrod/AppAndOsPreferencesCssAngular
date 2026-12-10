@@ -84,6 +84,8 @@ export default [
             }],
 
             "@angular-eslint/no-output-native": "error",
+            "@angular-eslint/no-uncalled-signals": "error",
+            "@angular-eslint/prefer-signals": "error",
 
             "@stylistic/ts/brace-style": ["error", "1tbs", {
                 allowSingleLine: true

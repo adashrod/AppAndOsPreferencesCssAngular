@@ -2,7 +2,7 @@
     <section>
         <h3>Pros</h3>
         <ul>
-            @for (pro of pros; track pro) {
+            @for (pro of pros(); track pro) {
                 <li [innerHTML]="pro"></li>
             }
         </ul>
@@ -10,7 +10,7 @@
     <section>
         <h3>Cons</h3>
         <ul>
-            @for (con of cons; track con) {
+            @for (con of cons(); track con) {
                 <li [innerHTML]="con"></li>
             }
         </ul>
